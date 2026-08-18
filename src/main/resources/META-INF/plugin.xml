@@ -1,0 +1,52 @@
+<idea-plugin>
+    <id>com.fluttercanvas.plugin</id>
+    <name>Flutter Canvas</name>
+    <vendor>Flutter Canvas</vendor>
+    <description>Live Flutter preview inside Android Studio.</description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Dart</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectService
+            serviceImplementation="com.fluttercanvas.plugin.FlutterCanvasProjectService" />
+        <toolWindow
+            id="Flutter Canvas"
+            icon="AllIcons.Toolwindows.WebBrowser"
+            anchor="right"
+            factoryClass="com.fluttercanvas.ui.CanvasToolWindowFactory" />
+        <postStartupActivity
+            implementation="com.fluttercanvas.plugin.PluginBootstrap" />
+    </extensions>
+
+    <actions>
+        <action
+            id="FlutterCanvas.PreviewCurrentWidget"
+            class="com.fluttercanvas.ui.PreviewCurrentWidgetAction"
+            text="Preview Current Widget"
+            description="Preview the current widget in the Flutter Canvas tool window">
+            <keyboard-shortcut
+                keymap="$default"
+                first-keystroke="meta shift P" />
+        </action>
+        <action
+            id="FlutterCanvas.GutterPreview"
+            class="com.fluttercanvas.ui.PreviewCurrentWidgetGutterAction"
+            text="Toggle Widget Preview"
+            description="Toggle side-by-side preview of the widget at cursor">
+            <keyboard-shortcut
+                keymap="$default"
+                first-keystroke="meta shift W" />
+            <add-to-group group-id="EditorGutterPopupMenu" anchor="last" />
+        </action>
+        <action
+            id="FlutterCanvas.ToggleToolWindow"
+            class="com.fluttercanvas.ui.ToggleToolWindowAction"
+            text="Toggle Flutter Canvas"
+            description="Show or hide the Flutter Canvas tool window">
+            <keyboard-shortcut
+                keymap="$default"
+                first-keystroke="meta shift C" />
+        </action>
+    </actions>
+</idea-plugin>

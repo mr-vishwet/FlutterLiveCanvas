@@ -1,0 +1,27 @@
+builders:
+  preview_registry:
+    # Import the code generator
+    import: "lib/build_runner.dart"
+    
+    # Builder factory function to call
+    builder_factories: ["previewRegistryBuilder"]
+    
+    # What this builder generates
+    build_extensions: {
+      "pubspec.yaml": ["lib/generated/preview_registry.g.dart"]
+    }
+    
+    # Only apply when explicitly enabled in targets
+    auto_apply: none
+    
+    # Run before other compilers
+    runs_before: ["build_web_compilers|entrypoint"]
+    
+    # Write directly to the source tree
+    build_to: source
+
+targets:
+  $default:
+    builders:
+      preview_runner|preview_registry:
+        enabled: true

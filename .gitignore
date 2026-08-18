@@ -1,0 +1,45 @@
+# === Build & IDE ===
+.gradle/
+.idea/
+out/
+build/
+.DS_Store
+*.iml
+idea-sandbox/
+local.properties
+.intellijPlatform/
+run_instance.txt
+/com/
+
+# === Flutter / Dart ===
+**/build/
+**/.dart_tool/
+**/pubspec.lock
+**/pubspec_overrides.yaml
+
+# === Generated preview harness (user project side) ===
+generated/
+
+# === Runtime generated files ===
+runtime/preview_runner/lib/generated/
+runtime/preview_runner/.dart_tool/
+runtime/preview_runner/.packages
+runtime/preview_runner/.flutter-plugins
+runtime/preview_runner/.flutter-plugins-dependencies
+
+# === Logs ===
+*.log
+
+# === Documentation (development-only, not shipped) ===
+docs/development/
+docs/pre-development/
+docs/*.md
+docs/**/*.md
+
+# === Old boilerplate ===
+initial_boilerplate.*
+
+# === OS artifacts ===
+Thumbs.db
+*.swp
+*~
