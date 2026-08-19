@@ -11,6 +11,7 @@ import com.fluttercanvas.discovery.WidgetDiscoveryService
 import com.fluttercanvas.discovery.ConstructorAnalyzer
 import com.fluttercanvas.discovery.DependencyResolver
 import com.fluttercanvas.discovery.ListWidgetDetector
+import com.fluttercanvas.discovery.ThemeAnalyzer
 import com.fluttercanvas.plugin.FlutterCanvasProjectService
 import com.fluttercanvas.preview.PreviewHarnessGenerator
 import com.fluttercanvas.preview.PreviewPlan
@@ -50,6 +51,9 @@ class PreviewCurrentWidgetAction : AnAction() {
         val listWidgetDetector = ListWidgetDetector()
         val listWidgets = listWidgetDetector.detect(project, file, primary)
 
+        val themeAnalyzer = ThemeAnalyzer()
+        val themeInfo = themeAnalyzer.analyze(project, file, primary)
+
         val plan = PreviewPlan(
             id = "${file.path}::${primary.name}",
             widgetCandidate = primary,
@@ -60,6 +64,7 @@ class PreviewCurrentWidgetAction : AnAction() {
             dataMimicConfig = service.dataMimicConfig,
             matrixConfig = service.matrixConfig,
             accessibilityConfig = service.accessibilityConfig,
+            themeInfo = themeInfo,
         )
         service.setPreviewPlan(plan)
         service.startPreviewSession(plan)

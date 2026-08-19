@@ -1,5 +1,6 @@
 package com.fluttercanvas.preview
 
+import com.fluttercanvas.discovery.ThemeInfo
 import com.fluttercanvas.discovery.WidgetCandidate
 import com.fluttercanvas.discovery.WidgetKind
 
@@ -13,6 +14,7 @@ data class PreviewPlan(
     val dataMimicConfig: DataMimicConfig = DataMimicConfig(),
     val matrixConfig: MatrixConfig = MatrixConfig(),
     val accessibilityConfig: AccessibilityConfig = AccessibilityConfig(),
+    val themeInfo: ThemeInfo? = null,
 )
 
 data class PreviewManifest(
